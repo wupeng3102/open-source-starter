@@ -33,3 +33,7 @@ python3 -m unittest -v
 欢迎用不含私有信息的最小 CSV 示例报告解析错误。提交变更时同时提供对应的单元测试。不要在 issue 中上传真实考生信息、登录凭据或未公开通知。
 
 MIT licensed.
+
+## Video tool / 短视频工具
+
+[Storyboard to Video](video/README.md) — code-drawn animation from a JSON storyboard.

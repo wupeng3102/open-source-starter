@@ -1,0 +1,20 @@
+[
+  {
+    "style": "orbit",
+    "seconds": 3,
+    "title": "The Waiting Light",
+    "caption": "A small glow holds its orbit."
+  },
+  {
+    "style": "rain",
+    "seconds": 3,
+    "title": "Rain on the Water",
+    "caption": "Every drop leaves a circle."
+  },
+  {
+    "style": "dawn",
+    "seconds": 4,
+    "title": "First Light",
+    "caption": "The hills remember the sun."
+  }
+]
