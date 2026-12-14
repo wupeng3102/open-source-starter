@@ -10,7 +10,8 @@ from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 W, H, FPS = 540, 960, 24
 TINTS = {"orbit": ("#0F1229", "#BAA5FF"), "rain": ("#10252D", "#78CBC0"),
-         "dawn": ("#381421", "#FFC080")}
+         "dawn": ("#381421", "#FFC080"),
+         "pine-moon": ("#14273D", "#E9DCBB"), "lotus-boat": ("#1D3960", "#F6D694")}
 
 
 def load(path):
@@ -19,7 +20,7 @@ def load(path):
         raise ValueError("Expected a list of 1–30 scenes")
     for shot in data:
         if not isinstance(shot, dict) or shot.get("style") not in TINTS:
-            raise ValueError("Each scene needs style orbit, rain or dawn")
+            raise ValueError("Each scene needs one of: orbit, rain, dawn, pine-moon, lotus-boat")
         duration = shot.get("seconds")
         if type(duration) not in (int, float) or not math.isfinite(duration) or not 1 <= duration <= 20:
             raise ValueError("Each scene must last 1–20 seconds")
@@ -76,6 +77,46 @@ def graphics(canvas, style, accent, phase):
             r = 22 + ((j / 6 + phase) % 1) * 152
             color = tuple(int(k * (.58 - r/550)) for k in accent)
             d.ellipse((cx-r, 553-r/5, cx+r, 553+r/5), outline=color)
+
+    elif style == "pine-moon":
+        moon_x = 367 + 21 * phase
+        d.ellipse((moon_x-48, 224, moon_x+48, 320), fill=accent)
+        for j in range(3):
+            pts = [(x, 425 + j*50 + (44-j*8)*math.sin(x/76 + j*1.6))
+                   for x in range(0, W+1, 7)]
+            d.polygon(pts + [(W, 666), (0, 666)],
+                      fill=("#2F4A5C", "#253B4B", "#1A2C3F")[j])
+        for j, x in enumerate((40, 91, 151, 192, 432, 478, 514)):
+            y = 564 + (j % 3)*19
+            ht = 132 + (j*23) % 67
+            d.line((x, y, x+3, y-ht), fill="#101F30", width=6)
+            for branch in range(4):
+                level = y - ht + 14 + branch * 24
+                spread = 12 + 9 * branch
+                sway = 3 * math.sin(math.tau * phase + j + branch)
+                d.polygon([(x+3, level-19), (x-spread, level+23),
+                           (x+spread+sway, level+21)], fill="#101F30")
+        for band in range(4):
+            y = 555 + band*15
+            shift = int(45*phase + band*73) % 130
+            for x in range(-80+shift, W, 132):
+                d.line((x, y, x+61, y), fill="#3A4C5A", width=1)
+    elif style == "lotus-boat":
+        d.ellipse((66, 275, 474, 629), outline="#466865", width=2)
+        for j in range(18):
+            x = (j * 97 + phase*40) % (W+60) - 25
+            y = 331 + (j*47) % 280
+            d.line((x, y, x+19+j%6*5, y), fill="#547472", width=1)
+        for j, (x, y) in enumerate(((53,497),(168,569),(294,621),(438,559),(491,464))):
+            drift = 4*math.sin(phase*math.tau + j)
+            d.pieslice((x-40+drift, y-12, x+40+drift, y+12), 24, 337, fill="#597F71")
+            d.ellipse((x+18+drift, y-28, x+34+drift, y-7), fill="#D59AA4")
+        x = 95 + 339*phase
+        y = 426 + 6*math.sin(math.tau*phase)
+        d.arc((x-71, y-3, x+64, y+41), 23, 158, fill="#91ABA4", width=2)
+        d.polygon([(x-46,y),(x+51,y-3),(x+34,y+12),(x-26,y+13)], fill="#B47D58")
+        d.rectangle((x-14,y-16,x+23,y), fill="#644958")
+        d.ellipse((x-24,y-27,x-9,y-12), fill=accent)
     else:
         sun_y = 475 - 155 * phase
         d.ellipse((cx-84, sun_y-84, cx+84, sun_y+84), fill=accent)
