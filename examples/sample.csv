@@ -1,0 +1,4 @@
+id,title,start,end,source_url,status
+demo-registration,示例考试报名截止,2027-01-15T17:00:00+08:00,,https://example.org/demo-registration,confirmed
+demo-exam,示例考试日,2027-02-01,,https://example.org/demo-exam,confirmed
+demo-results,示例考试成绩待公告,,,,tentative
